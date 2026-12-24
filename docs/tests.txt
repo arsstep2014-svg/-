@@ -1,0 +1,73 @@
+
+> boxflow@1.0.0 check
+> node --check maps.js && node --check settings.js && node --check products.js && node --check scene.js && node --check engine.js && node --check app.js && node --check progression.js && node --check tutorial.js && npm test
+
+
+> boxflow@1.0.0 test
+> node --test *.test.js
+
+✔ rejects action before dispatch zone (1.589552ms)
+✔ correct sorting awards 100 and increments streak (0.194042ms)
+✔ wrong destination resets streak (0.18614ms)
+✔ fragile requires careful handling (0.185309ms)
+✔ urgent early and late bonus (0.15244ms)
+✔ large parcel base points (0.20631ms)
+✔ combo multiplier caps at two (0.240673ms)
+✔ missed parcel and error limit end shift (0.324959ms)
+✔ timer ends shift and stops simulation (3.838196ms)
+✔ speed increases and initial spawn is valid (0.466952ms)
+✔ summary accuracy and error-failure grade (0.203015ms)
+✔ full deterministic shift is winnable without errors (3.545525ms)
+✔ cold goods require cooling and reset the mode (0.124618ms)
+✔ premium gives 300 and five correct shipments unlock multiplier (0.098569ms)
+✔ catalogue has 27 distinct models and every type selects a valid product (0.300522ms)
+✔ four unique maps and four valid collectible models (1.736102ms)
+✔ collection sanitizes unknown and duplicate records and is idempotent (1.329131ms)
+✔ all maps and equipment permutations have distinct finite geometry (260.550159ms)
+✔ one collectible per complete shift: city (3.183651ms)
+✔ one collectible per complete shift: polar (0.66427ms)
+✔ one collectible per complete shift: night (2.115634ms)
+✔ one collectible per complete shift: orbit (0.578941ms)
+✔ legacy and training-compatible no-map engine does not spawn collectibles (0.381134ms)
+✔ mode configuration and fallback (1.769573ms)
+✔ events exist only in rush mode and respect boundaries (0.302606ms)
+✔ rush surge speed and forced express shipments (0.661145ms)
+✔ event bonus credited only when active and correct (0.475396ms)
+✔ perfect complete shift: classic (5.359596ms)
+✔ perfect complete shift: rush (4.589157ms)
+✔ perfect complete shift: precision (5.014988ms)
+✔ all catalogue entries produce geometry (29.477151ms)
+✔ new profile and malformed data are sanitized (2.535136ms)
+✔ purchases reject unknown, unaffordable and duplicate items (0.364479ms)
+✔ three levels, distinct equipment, upgrade prices (2.11958ms)
+✔ payout, scanner multiplier and completion stats (0.384138ms)
+✔ quit and empty shift cannot earn credits (0.218218ms)
+✔ profile JSON roundtrip preserves purchases and progress (0.295825ms)
+✔ buffer permits one additional error (0.582066ms)
+✔ auto handling installed modules work without manual action (0.357739ms)
+✔ equipment geometry changes with every purchase (36.219694ms)
+✔ achievements reflect profile milestones (0.35873ms)
+✔ settings defaults and legacy sound migration (2.227392ms)
+✔ invalid settings are sanitized and volume clamped (0.289476ms)
+✔ eco graphics cap and reduced motion (0.261374ms)
+✔ settings survive a JSON storage roundtrip (0.335555ms)
+✔ blocked and malformed storage cannot crash game (0.307143ms)
+✔ balance: 30 seeded shifts with 0.6 s reaction in classic (37.805755ms)
+✔ balance: 30 seeded shifts with 0.6 s reaction in rush (17.103039ms)
+✔ balance: 30 seeded shifts with 0.6 s reaction in precision (3.78078ms)
+✔ career can reach the final hub without grinding indefinitely (1.656734ms)
+✔ all 27 procedural product meshes contain finite projected faces (43.086322ms)
+✔ warehouse base and each installed equipment configuration render finite geometry (92.961129ms)
+✔ training is deterministic and disables career equipment (1.813819ms)
+✔ training stops at the sorting zone without missed cargo (0.529737ms)
+✔ wrong direction allows retry without removing cargo (0.640404ms)
+✔ full guided run covers all types, waits for handling, finishes once (0.699793ms)
+✔ training before readiness cannot sort (0.151558ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 413.910611

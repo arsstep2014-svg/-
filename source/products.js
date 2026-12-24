@@ -1,0 +1,9 @@
+/* Original procedural product catalogue. No downloaded assets. */
+(function(root){
+const products={
+ retroCube:{name:'Куб-головоломка',group:'Редкая находка'},handheld:{name:'Карманная консоль',group:'Редкая находка'},voyager:{name:'Золотая пластинка',group:'Редкая находка'},lunar:{name:'Лунный модуль',group:'Редкая находка'},headphones:{name:'Наушники',group:'Электроника'},phone:{name:'Смартфон',group:'Электроника'},speaker:{name:'Колонка',group:'Электроника'},apple:{name:'Яблоко',group:'Продукты'},juice:{name:'Сок',group:'Продукты'},bag:{name:'Пакет с продуктами',group:'Продукты'},shoe:{name:'Кроссовок',group:'Одежда'},shirt:{name:'Коробка с одеждой',group:'Одежда'},cream:{name:'Крем',group:'Косметика'},perfume:{name:'Парфюм',group:'Косметика'},mug:{name:'Кружка',group:'Посуда'},vase:{name:'Ваза',group:'Посуда'},cooler:{name:'Термобокс',group:'Холодная доставка'},milk:{name:'Молоко',group:'Холодная доставка'},monitor:{name:'Монитор',group:'Крупногабарит'},case:{name:'Чемодан',group:'Крупногабарит'},gift:{name:'Подарок',group:'Премиум'},camera:{name:'Фотоаппарат',group:'Электроника'},plant:{name:'Комнатное растение',group:'Дом'},kettle:{name:'Чайник',group:'Дом'},icecream:{name:'Мороженое',group:'Холодная доставка'},lamp:{name:'Настольная лампа',group:'Посуда и декор'},backpack:{name:'Рюкзак',group:'Одежда'}
+};
+const groups={normal:['headphones','phone','speaker','apple','juice','bag','shoe','shirt','cream','camera','plant','kettle','backpack'],urgent:['headphones','phone','speaker','shoe','cream','camera','backpack'],fragile:['perfume','mug','vase','lamp'],large:['monitor','case'],cold:['cooler','milk','icecream'],premium:['gift']};
+function choose(type,r){const a=groups[type]||groups.normal;return a[Math.min(a.length-1,Math.floor(Math.max(0,r)*a.length))];}
+const api={products,groups,choose};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BoxFlowProducts=api;
+})(globalThis);

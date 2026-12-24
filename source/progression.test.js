@@ -1,0 +1,12 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),G=require('./progression'),E=require('./engine'),S=require('./scene');
+const good={reason:'time',correct:25,errors:0,score:4000};
+test('new profile and malformed data are sanitized',()=>{a.deepEqual(G.load({balance:-3,owned:['fake','care','care'],shifts:'4'}),{balance:0,shifts:0,shipped:0,perfect:0,owned:['care']});});
+test('purchases reject unknown, unaffordable and duplicate items',()=>{let p=G.load(null);a.equal(G.buy(p,'buffer'),null);p.balance=500;const n=G.buy(p,'buffer');a.equal(n.balance,320);a.equal(p.balance,500);a.equal(G.buy(n,'buffer'),null);a.equal(G.buy(n,'fake'),null);});
+test('three levels, distinct equipment, upgrade prices',()=>{let p=G.load({balance:2000});a.equal(G.level(p),1);for(const u of G.upgrades.slice(0,2))p=G.buy(p,u.id);a.equal(G.level(p),2);for(const u of G.upgrades.slice(2))p=G.buy(p,u.id);a.equal(G.level(p),3);a.equal(p.balance,820);});
+test('payout, scanner multiplier and completion stats',()=>{const p=G.load(null);let r=G.settle(p,good);a.equal(r.credits,265);a.equal(r.profile.perfect,1);a.equal(r.profile.shipped,25);a.equal(r.profile.shifts,1);a.equal(G.reward(good,G.load({owned:['scanner']})),331);});
+test('quit and empty shift cannot earn credits',()=>{const p=G.load(null);a.equal(G.settle(p,{reason:'quit',correct:25,score:10000}).profile,p);a.equal(G.reward({reason:'errors',correct:0,score:0},p),0);});
+test('profile JSON roundtrip preserves purchases and progress',()=>{const p=G.load({balance:543,shifts:2,shipped:50,perfect:1,owned:['care','cold']});a.deepEqual(G.load(JSON.parse(JSON.stringify(p))),p);});
+test('buffer permits one additional error',()=>{const s=E.create(()=>.5,G.config(G.load({owned:['buffer']})));for(let i=0;i<6;i++){s.items=[{id:i,x:.6,dest:0,type:'normal'}];E.sort(s,1);if(i===4)a.equal(s.status,'running');}a.equal(s.status,'finished');});
+test('auto handling installed modules work without manual action',()=>{const s=E.create(()=>.5,G.config(G.load({owned:['care','cold']})));for(const type of ['fragile','cold']){s.items=[{id:1,x:.6,dest:1,type}];a.equal(E.sort(s,1).points,150);}a.equal(s.errors,0);});
+test('equipment geometry changes with every purchase',()=>{const base=S.world().objects.length;for(const u of G.upgrades)a.ok(S.world([u.id]).objects.length>base);});
+test('achievements reflect profile milestones',()=>{const p=G.load({shifts:4,perfect:1,shipped:105,owned:G.upgrades.map(u=>u.id)});a.ok(G.achievements.every(x=>x.earned(p)));});
